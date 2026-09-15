@@ -1,0 +1,13 @@
+{
+  "name": "learn-javascript",
+  "private": true,
+  "type": "module",
+  "description": "Guided refresher on JavaScript, focused on the language features used in React apps",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "vitest": "^5.0.1"
+  }
+}

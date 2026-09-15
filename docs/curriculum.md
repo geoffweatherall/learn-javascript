@@ -14,7 +14,7 @@ Status: **Planned** (not started), **Active** (in progress), **Done**.
 
 | # | Lesson | Covers | Status |
 |---|---|---|---|
-| 01 | Modern syntax essentials | `let`/`const` & scoping, template literals, arrow functions vs `function`, default parameters | Planned |
+| 01 | Modern syntax essentials | `let`/`const` & scoping, template literals, arrow functions vs `function`, default parameters | Active |
 | 02 | Destructuring & spread/rest | object/array destructuring (incl. in function params), spread in arrays/objects, rest params | Planned |
 | 03 | Equality, truthiness & optional access | `===` vs `==`, truthy/falsy, `typeof`, optional chaining `?.`, nullish coalescing `??` | Planned |
 

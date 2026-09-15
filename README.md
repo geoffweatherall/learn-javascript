@@ -27,3 +27,14 @@ npm run test:watch  # re-run on file changes while working a lesson
 
 Open the repo folder in VS Code and work directly in the exercise files; running
 the test file for that lesson is how you check your own answer before moving on.
+
+### Running tests from inside VS Code
+
+The repo recommends the **Vitest** extension (`vitest.explorer`) — VS Code
+should prompt to install it when you open the folder. Once installed, it adds
+a Testing panel (the flask icon in the sidebar) and inline "Run"/"Debug"
+buttons directly above each `it(...)` block in the editor.
+
+Without the extension, you can still debug a single test file via
+**Run and Debug → "Debug current test file (Vitest)"** with that file open
+and active — set to it as debug configuration, or press F5.

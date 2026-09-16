@@ -10,21 +10,21 @@
 //    greet("Ada")   -> "Hello, Ada!"
 //    greet("Grace") -> "Hello, Grace!"
 export function greet(name) {
-  throw new Error("not implemented");
+  return `Hello, ${name}!`;
 }
 
 // 2. Rewrite as an arrow function with an implicit return (no braces).
 //    square(4)  -> 16
 //    square(-3) -> 9
 export const square = (n) => {
-  throw new Error("not implemented");
+  return n * n;
 };
 
 // 3. Give `unit` a default value of "px" so callers can omit it.
 //    withUnit(10)      -> "10px"
 //    withUnit(10, "%") -> "10%"
-export function withUnit(value, unit) {
-  throw new Error("not implemented");
+export function withUnit(value, unit = "px") {
+  return `${value}${unit}`;
 }
 
 // 4. This should return three functions that each return their own index
@@ -33,7 +33,7 @@ export function withUnit(value, unit) {
 //    exactly one keyword.
 export function makeCounters() {
   const counters = [];
-  for (var i = 0; i < 3; i++) {
+  for (let i = 0; i < 3; i++) {
     counters.push(() => i);
   }
   return counters;

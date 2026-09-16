@@ -43,6 +43,62 @@ it updates. Any function you return from a custom hook, or define inside a
 component to use later (an event handler, a callback passed to a child), is
 a closure over that render's props and state.
 
+<details>
+<summary><strong>In depth: how closures actually work under the hood</strong></summary>
+
+**Does `makeCounter()` return a new function every time, or references to one
+shared `increment`?** A new one every time. Each call runs the function body
+fresh, creating a brand-new `count` and a brand-new `increment` that closes
+over that specific `count`:
+
+```js
+const counterA = makeCounter();
+const counterB = makeCounter();
+counterA(); // 1
+counterA(); // 2
+counterB(); // 1 — independent count, not shared with counterA
+```
+
+**Is line 14 creating a new function object?** Yes — `return function
+increment() {...}` is a function *expression*. Every time execution reaches
+it, a new function object is allocated and returned, the same way `return {
+count: 0 }` would allocate a new object. The name `increment` is just a local
+label (useful for stack traces/recursion); it doesn't mean there's only one.
+
+**Could line 14 create a function with no name?** Yes. A name is only
+required for a function *declaration*, not a function *expression*:
+
+```js
+return function () { count += 1; return count; };   // anonymous
+return () => { count += 1; return count; };          // arrow, always anonymous
+```
+
+The closure behavior is identical either way. The only real difference is
+debugging — a named expression shows up as `increment` in stack traces;
+engines often infer a name for anonymous ones anyway (e.g. from the variable
+they're assigned to).
+
+**Does JavaScript have a garbage collector?** Yes. Objects are reclaimed once
+nothing reachable from the roots (global scope, the call stack) references
+them anymore — no manual `free()`. This is why closures matter: normally
+`count` would be freed when `makeCounter()` returns, but `increment` still
+references it, so it stays reachable and survives. Once nothing references
+that `increment` anymore, both it and its `count` become eligible for
+collection.
+
+**Is `count` stored on the call stack, and is it a primitive or an object?**
+The spec doesn't dictate stack vs. heap — that's an engine detail. V8 uses
+escape analysis: a local that nothing outlives the call can live on the
+stack, but `count` is captured by `increment`, which outlives `makeCounter`'s
+stack frame, so it has to be heap-allocated as part of a closure/environment
+record instead — which is exactly why it survives and later needs garbage
+collection to clean up. Separately, `count` itself is a **primitive** Number
+(like Java's `int`/`double`), not an object — JS only briefly "boxes" a
+primitive in a wrapper object when you access a method/property on it (e.g.
+`count.toFixed(2)`), then discards the wrapper.
+
+</details>
+
 ## `let` / `const`, and why `var` causes trouble
 
 `let` and `const` are **block-scoped** — they exist only from their

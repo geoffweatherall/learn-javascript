@@ -15,7 +15,14 @@ export function* naturals() {
 //    [...take(naturals(), 3)] -> [1, 2, 3]
 //    [...take([10, 20], 5)]   -> [10, 20]   (stops early if the source runs out)
 export function* take(iterable, count) {
-  throw new Error("not implemented");
+  const iterator = iterable[Symbol.iterator]();
+  let c = 0;
+  while (c < count) {
+    const next = iterator.next();
+    if (next.done) return;
+    yield next.value;
+    c++;
+  }
 }
 
 // 2. A class representing the range [start, end) that implements the
@@ -24,11 +31,28 @@ export function* take(iterable, count) {
 //    [...new Range(1, 4)] -> [1, 2, 3]
 //    for (const n of new Range(0, 2)) { ... } -> visits 0, 1
 export class Range {
+  #start = 0;
+  #end = 0;
   constructor(start, end) {
-    throw new Error("not implemented");
+    this.#start = start;
+    this.#end = end;
   }
 
+
+
   [Symbol.iterator]() {
-    throw new Error("not implemented");
+    let count = this.#start;
+    return {
+      
+      next: () => {
+        if (count >= this.#end) {
+          return {value: undefined, done: true}
+        }
+        const result = {value: count, done: false}
+        count++;
+        return result;
+      }
+
   }
 }
+  }

@@ -118,6 +118,9 @@ Java.
 
 ## Your turn
 
+> Run all `npm` commands from the repo root (`learn-javascript/`), not from
+> this lesson folder.
+
 This lesson doesn't use the usual `npm run test:watch` split — since the
 whole point is the file-extension mechanism, [`math.mjs`](./math.mjs) and
 [`math.cjs`](./math.cjs) are two genuinely different module-system files.
@@ -126,4 +129,4 @@ and implement the matching function in each (same logic, two different
 export styles). [`exercise.test.js`](./exercise.test.js) exercises both
 from a single ESM test file — note how it reaches into the CommonJS file
 using `createRequire`, and the ESM one using a normal `import`. Run
-`npm run test:watch` as usual.
+`npm run test:watch -- lessons/11-modules-esm-vs-commonjs` as usual.

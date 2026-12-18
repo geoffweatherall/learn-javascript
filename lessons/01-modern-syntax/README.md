@@ -228,6 +228,9 @@ without a separate `if (unit === undefined)` check, e.g.
 
 ## Your turn
 
+> Run all `npm` commands from the repo root (`learn-javascript/`), not from
+> this lesson folder.
+
 Open [`exercise.js`](./exercise.js) and implement the four functions —
 each one has a comment describing what it should do. `makeCounters` is
 already "implemented" but has the `var`/`let` bug from above; you only need
@@ -236,8 +239,8 @@ to change one keyword to fix it.
 Run the tests as you go:
 
 ```bash
-npm run test:watch
+npm run test:watch -- lessons/01-modern-syntax
 ```
 
-(or `npm test` for a single run). All four tests passing means you're done —
+(or `npm test -- lessons/01-modern-syntax` for a single run). All four tests passing means you're done —
 let me know and I'll take a look at your solution.

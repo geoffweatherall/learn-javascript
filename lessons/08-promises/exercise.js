@@ -6,7 +6,7 @@
 //    using the Promise constructor and setTimeout.
 //    delay(10, "done") -> a promise that resolves to "done" after ~10ms
 export function delay(ms, value) {
-  throw new Error("not implemented");
+  return new Promise((resolve, reject) => { setTimeout(() => resolve(value), ms);});
 }
 
 // 2. Given a promise, return a new promise that resolves with the same
@@ -15,14 +15,14 @@ export function delay(ms, value) {
 //    withFallback(Promise.resolve(1), 0)                    -> resolves to 1
 //    withFallback(Promise.reject(new Error("boom")), 0)     -> resolves to 0
 export function withFallback(promise, fallback) {
-  throw new Error("not implemented");
+  return promise.then((result) => result).catch((rejection) => fallback);
 }
 
 // 3. Use Promise.all to resolve every promise in the array and return the
 //    results as an array, in the same order.
 //    allResults([Promise.resolve(1), Promise.resolve(2)]) -> [1, 2]
 export function allResults(promises) {
-  throw new Error("not implemented");
+  return Promise.all(promises);
 }
 
 // 4. Use Promise.allSettled to split the outcomes into two arrays: the
@@ -30,12 +30,22 @@ export function allResults(promises) {
 //    summarize([Promise.resolve(1), Promise.reject(new Error("bad"))])
 //      -> { fulfilled: [1], rejected: ["bad"] }
 export function summarize(promises) {
-  throw new Error("not implemented");
+  return Promise.allSettled(promises).then(
+    (results) => 
+      results.reduce((summary, result) => {
+        if (result.status === "fulfilled") {
+          summary.fulfilled.push(result.value);
+        } else {
+          summary.rejected.push(result.reason?.message);
+        }
+        return summary;
+      },
+     {fulfilled: [], rejected: []}));
 }
 
 // 5. Use Promise.race to resolve/reject as soon as the first promise in the
 //    array settles.
 //    firstToSettle([delay(50, "slow"), delay(5, "fast")]) -> resolves to "fast"
 export function firstToSettle(promises) {
-  throw new Error("not implemented");
+  return Promise.race(promises);
 }

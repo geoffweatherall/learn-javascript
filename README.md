@@ -15,6 +15,18 @@ repo for the conventions this one follows.
   - an exercise file for you to edit.
   - a test file to check your attempt.
 
+### Writing lessons: don't assume the learner remembers earlier ones
+
+The learner may do lessons weeks apart, so each lesson must stand on its own:
+
+- Don't rely on "as we saw in lesson N" alone. Re-state the idea in a line or
+  two, then link to the earlier lesson for the full story.
+- Every code example should be understandable without outside context: show
+  the implementation (or a clear description) of any function the example
+  calls, rather than leaving the reader to guess what it does.
+- Re-introduce terms and patterns (e.g. dependency injection, closures) with
+  a short reminder the first time they appear in a lesson.
+
 ## Lessons
 
 | # | Lesson |

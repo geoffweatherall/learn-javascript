@@ -8,7 +8,12 @@
 //    reachable through these three functions (a closure, not a property).
 //    const s = createStack(); s.push(1); s.push(2); s.size() -> 2; s.pop() -> 2
 export function createStack() {
-  throw new Error("not implemented");
+  let stack = [];
+  return {
+    push : (element) => stack.push(element),
+    pop : () => stack.pop(),
+    size : () => stack.length
+  }
 }
 
 // 2. Return an object { get, toggle } wrapping a boolean that starts at
@@ -16,7 +21,14 @@ export function createStack() {
 //    reads the current value without changing it.
 //    const t = createToggle(); t.get() -> false; t.toggle() -> true; t.get() -> true
 export function createToggle(initial = false) {
-  throw new Error("not implemented");
+  let value = initial;
+  return {
+    get: () => value,
+    toggle: () => {
+      value = !value;
+      return value;
+    }
+  };
 }
 
 // 3. Return an object with a `count` property starting at 0, and a
@@ -31,8 +43,16 @@ export function createToggle(initial = false) {
 //    inc(); inc();
 //    obj.count -> 2
 export function makeCounterObject() {
-  throw new Error("not implemented");
-}
+  return {
+    count : 0,
+    getIncrementer() {
+      return () => ++this.count;
+    },
+
+  
+    } 
+  } 
+
 
 // 4. Use Function.prototype.bind to return a version of `fn` permanently
 //    bound to `thisArg`, so calling it later — detached, with no receiver —
@@ -41,7 +61,7 @@ export function makeCounterObject() {
 //    const bound = bindThis(getValue, { value: 42 });
 //    bound() -> 42
 export function bindThis(fn, thisArg) {
-  throw new Error("not implemented");
+  return fn.bind(thisArg);
 }
 
 // 5. This is the "mutable box" pattern from the README's Advanced closures
@@ -60,5 +80,14 @@ export function bindThis(fn, thisArg) {
 //    ref.setValue(5);
 //    getter()        -> 5   (same getter function, sees the live update)
 export function createRef(initialValue) {
-  throw new Error("not implemented");
+  let box = {
+    value : initialValue
+  } ;
+  return {
+    getValue : () => box.value,
+    setValue : (newValue) => box.value = newValue,
+    makeGetter() {
+      return this.getValue;
+    } 
+  }
 }

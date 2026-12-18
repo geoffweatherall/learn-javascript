@@ -73,6 +73,56 @@ iterator.next().value; // 2
 A regular array method (`map`, `filter`, ...) can't do this — it needs a
 complete, already-built array to work on.
 
+### What exactly is `function*`?
+
+It's not a single keyword: it's the ordinary `function` keyword plus a `*`
+marker that turns it into a **generator function**. Spacing is flexible —
+`function* gen()`, `function *gen()` and `function * gen()` are all the same.
+The `*` shows up in a few related places:
+
+- `function* name() {}` — a generator function declaration or expression.
+- `*name() {}` — a generator method inside a class or object literal.
+- `yield* otherIterable` — inside a generator, hand over to another
+  iterable and yield each of its values in turn.
+
+**Calling a generator function doesn't run its body.** It returns a
+*generator object* (which is an iterator). The body runs in pieces, one
+per `.next()` call. Logging inside makes the pausing visible:
+
+```js
+function* count() {
+  console.log("start");
+  yield 1;
+  console.log("middle");
+  yield 2;
+  console.log("end");
+}
+
+const it = count();   // nothing logged yet — the body hasn't started
+it.next();            // logs "start"  → { value: 1, done: false }
+it.next();            // logs "middle" → { value: 2, done: false }
+it.next();            // logs "end"    → { value: undefined, done: true }
+```
+
+Because the result is an iterator, it works anywhere an iterable does:
+
+```js
+for (const n of count()) {}   // for...of
+const values = [...count()];  // spread into an array
+```
+
+A few rules worth remembering:
+
+- **`yield` only works directly inside a `function*`.** It pauses the
+  function and hands a value out; the next `.next()` resumes right after it.
+- **Arrow functions can't be generators.** There's no `*() => {}` — you
+  have to use `function*`.
+- **`return` ends the sequence.** `return value` sets the final
+  `{ value, done: true }`, but `for...of` and spread ignore that last value.
+- **A finished generator stays finished.** Once `done` is `true`, further
+  `.next()` calls keep returning `{ value: undefined, done: true }`; to
+  start over, call the generator function again for a fresh one.
+
 **Where this shows up in React**: less central than earlier lessons — but
 `for...of` shows up wherever you iterate `Map`/`Set` (both common for
 lookup tables/dedup logic), and generators occasionally appear inside
@@ -110,5 +160,8 @@ prebuilt operations like `map`/`filter` on top of a source.
 
 ## Your turn
 
+> Run all `npm` commands from the repo root (`learn-javascript/`), not from
+> this lesson folder.
+
 Open [`exercise.js`](./exercise.js) and implement each function. Run
-`npm run test:watch` and work until all tests are green.
+`npm run test:watch -- lessons/15-iterators-and-generators` and work until all tests are green.

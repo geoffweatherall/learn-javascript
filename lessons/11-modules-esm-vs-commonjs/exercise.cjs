@@ -3,7 +3,7 @@
 // valid CommonJS.
 // multiply(3, 4) -> 12
 function multiply(a, b) {
-  throw new Error("not implemented");
+  return a * b;
 }
 
 module.exports = { multiply };

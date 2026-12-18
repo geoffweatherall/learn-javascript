@@ -6,12 +6,19 @@
 
 // 1. Add two numbers.
 export function add(a, b) {
-  throw new Error("not implemented");
+  return a+b;
 }
 
 // 2. Return an object { push, pop, size, peek } backed by a private array
 //    (same shape as lesson 04's createStack — peek is new: it returns the
 //    top item WITHOUT removing it, or undefined if the stack is empty).
 export function createStack() {
-  throw new Error("not implemented");
+
+  const stack = [];
+  return {
+    peek: () => stack[stack.length-1],
+    pop: () => stack.pop(),
+    size: () => stack.length,
+    push: (item) => stack.push(item)
+  };
 }

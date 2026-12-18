@@ -139,7 +139,12 @@ than a separate annotation-driven data source mechanism.
 
 ## Your turn
 
+> Run all `npm` commands from the repo root (`learn-javascript/`), not from
+> this lesson folder.
+
 Open [`exercise.js`](./exercise.js) and implement each function — the
 twist this time is that [`exercise.test.js`](./exercise.test.js) is
 already fully written using the patterns above (`beforeEach`, `it.each`),
 so read it *first* to see them in a real test file before you start.
+
+Run `npm run test:watch -- lessons/13-unit-testing-fundamentals` and work until all tests are green.

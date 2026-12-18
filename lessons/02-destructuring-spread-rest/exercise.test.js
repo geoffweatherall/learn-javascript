@@ -33,10 +33,10 @@ describe("mergeSettings", () => {
   });
 
   it("does not mutate either argument", () => {
-    const defaults = { theme: "dark" };
+    const defaults = { theme: "dark", size: "sm" };
     const overrides = { size: "lg" };
     mergeSettings(defaults, overrides);
-    expect(defaults).toEqual({ theme: "dark" });
+    expect(defaults).toEqual({ theme: "dark", size: "sm" });
     expect(overrides).toEqual({ size: "lg" });
   });
 });

@@ -23,11 +23,12 @@ export class Shape {
 //    new Circle(2).area() -> ~12.566
 export class Circle extends Shape {
   constructor(radius) {
-    throw new Error("not implemented");
+    super("Circle");
+    this.radius = radius;
   }
 
   area() {
-    throw new Error("not implemented");
+    return Math.PI * (this.radius ** 2);
   }
 }
 
@@ -36,11 +37,13 @@ export class Circle extends Shape {
 //    new Rectangle(3, 4).area() -> 12
 export class Rectangle extends Shape {
   constructor(width, height) {
-    throw new Error("not implemented");
+    super("Rectangle");
+    this.width = width;
+    this.height = height;
   }
 
   area() {
-    throw new Error("not implemented");
+    return this.width * this.height;
   }
 }
 
@@ -48,19 +51,25 @@ export class Rectangle extends Shape {
 //    can only be read/changed through these methods. withdraw() should
 //    throw an Error (any message) if the amount would overdraw the account.
 export class BankAccount {
+
+  #balance = 0;
+
   constructor(openingBalance = 0) {
-    throw new Error("not implemented");
+    this.#balance = openingBalance;
   }
 
   getBalance() {
-    throw new Error("not implemented");
+    return this.#balance;
   }
 
   deposit(amount) {
-    throw new Error("not implemented");
+    this.#balance = this.#balance + amount;
   }
 
   withdraw(amount) {
-    throw new Error("not implemented");
+    if (amount > this.#balance) {
+      throw new Error("overdrawen");
+    }
+    this.#balance = this.#balance - amount;
   }
 }

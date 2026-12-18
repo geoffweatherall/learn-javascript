@@ -152,5 +152,8 @@ means for equality and copying more generally.
 
 ## Your turn
 
+> Run all `npm` commands from the repo root (`learn-javascript/`), not from
+> this lesson folder.
+
 Open [`exercise.js`](./exercise.js) and implement each function. Run
-`npm run test:watch` and work until all tests are green.
+`npm run test:watch -- lessons/02-destructuring-spread-rest` and work until all tests are green.

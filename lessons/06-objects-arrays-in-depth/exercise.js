@@ -8,21 +8,21 @@
 //    original array.
 //    appendItem([1, 2], 3) -> [1, 2, 3]  (and the original [1, 2] is untouched)
 export function appendItem(items, item) {
-  throw new Error("not implemented");
+  return items.concat(item);
 }
 
 // 2. Return a new array with the element at `index` removed, without using
 //    .splice on the original array.
 //    removeAt(["a", "b", "c"], 1) -> ["a", "c"]
 export function removeAt(items, index) {
-  throw new Error("not implemented");
+  return items.filter((value, i) => i !== index);
 }
 
 // 3. Return a new array with the element at `index` replaced by `value`,
 //    without mutating the original.
 //    replaceAt(["a", "b", "c"], 1, "x") -> ["a", "x", "c"]
 export function replaceAt(items, index, value) {
-  throw new Error("not implemented");
+  return items.map((v, i) => i === index ? value : v);
 }
 
 // 4. `user` looks like { name, address: { city, zip } }. Return a new user
@@ -31,7 +31,7 @@ export function replaceAt(items, index, value) {
 //    updateCity({ name: "Ada", address: { city: "NYC", zip: "10001" } }, "LA")
 //      -> { name: "Ada", address: { city: "LA", zip: "10001" } }
 export function updateCity(user, city) {
-  throw new Error("not implemented");
+  return { ...user, address : { ...user.address, city }};
 }
 
 // 5. Return true if two plain objects have exactly the same top-level
@@ -39,5 +39,6 @@ export function updateCity(user, city) {
 //    shallowEqual({ a: 1, b: 2 }, { a: 1, b: 2 }) -> true
 //    shallowEqual({ a: 1 }, { a: 1, b: 2 })       -> false
 export function shallowEqual(objA, objB) {
-  throw new Error("not implemented");
+  return Object.keys(objA).length === Object.keys(objB).length &&
+    Object.keys(objA).reduce((equal, key) => equal && objA[key] === objB[key], true);
 }

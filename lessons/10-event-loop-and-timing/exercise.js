@@ -14,7 +14,22 @@
 //    three entries have been recorded (i.e. resolve it from inside the
 //    macrotask callback, since that one finishes last).
 export function recordExecutionOrder() {
-  throw new Error("not implemented");
+
+  const log = [];
+
+  const p = new Promise((resolve, reject) => {
+     setTimeout(() => {
+        log.push("macrotask")
+        resolve(log);        // success
+     }, 0 );
+
+  });
+
+  Promise.resolve().then( () => log.push("microtask"));
+
+  log.push("sync")
+
+  return p;
 }
 
 // 2. Same idea, but prove that the ENTIRE microtask queue drains before the
@@ -25,5 +40,17 @@ export function recordExecutionOrder() {
 //    Despite the timeout being scheduled first, the log should end up as
 //    ["microtask-1", "microtask-2", "timeout"].
 export function chainedMicrotasksBeforeTimeout() {
-  throw new Error("not implemented");
+  const log = [];
+
+  const p = new Promise((resolve, reject) => {
+     setTimeout(() => {
+        log.push("timeout")
+        resolve(log);        
+     }, 0 );
+
+  });
+
+  Promise.resolve().then( () => log.push("microtask-1")).then( () => log.push("microtask-2"));
+
+  return p;
 }

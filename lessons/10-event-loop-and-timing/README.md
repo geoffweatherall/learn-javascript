@@ -108,7 +108,12 @@ reach for a new thread in Java.
 
 ## Your turn
 
+> Run all `npm` commands from the repo root (`learn-javascript/`), not from
+> this lesson folder.
+
 This lesson is about a mental model more than new syntax, so the exercise
 is a predict-then-verify one: implement `recordOrder`, which the tests use
 to capture the actual run order of a mix of synchronous code, promises, and
 timeouts — then compare it against what you'd predict from the rules above.
+
+Run `npm run test:watch -- lessons/10-event-loop-and-timing` and work until all tests are green.

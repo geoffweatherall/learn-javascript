@@ -122,7 +122,10 @@ than to typical Maven practice.
 
 ## Your turn
 
+> Run all `npm` commands from the repo root (`learn-javascript/`), not from
+> this lesson folder.
+
 Open [`exercise.js`](./exercise.js) — this lesson's exercises are about
 reading and reasoning over version ranges and a small dependency graph,
-rather than new syntax. Run `npm run test:watch` and work until all tests
+rather than new syntax. Run `npm run test:watch -- lessons/12-package-management` and work until all tests
 are green.

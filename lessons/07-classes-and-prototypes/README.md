@@ -137,6 +137,9 @@ inside a single method body.
 
 ## Your turn
 
+> Run all `npm` commands from the repo root (`learn-javascript/`), not from
+> this lesson folder.
+
 Open [`exercise.js`](./exercise.js) and implement the class hierarchy
-described there. Run `npm run test:watch` and work until all tests are
+described there. Run `npm run test:watch -- lessons/07-classes-and-prototypes` and work until all tests are
 green.

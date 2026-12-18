@@ -9,14 +9,22 @@
 //    await getUserNameSafe(() => Promise.resolve({ name: "Ada" }), 1) -> "Ada"
 //    await getUserNameSafe(() => Promise.reject(new Error("down")), 1) -> "Unknown"
 export async function getUserNameSafe(fetchUser, id) {
-  throw new Error("not implemented");
+  try {
+    const user = await fetchUser(id);
+    return user.name;
+  } catch (error) {
+    return "Unknown"
+  }
 }
 
 // 2. Call fetchUser(id) AND fetchPosts(id) so they start in parallel
 //    (call both before awaiting either one), then await both and return
 //    { user, posts }.
 export async function loadDashboard(fetchUser, fetchPosts, id) {
-  throw new Error("not implemented");
+  const userPromise = fetchUser(id);
+  const postsPromise = fetchPosts(id);
+  return { user: await userPromise, posts: await postsPromise};
+  ;
 }
 
 // 3. Call `steps` (an array of functions, each returning a promise) one at
@@ -25,5 +33,10 @@ export async function loadDashboard(fetchUser, fetchPosts, id) {
 //    This one genuinely needs to be sequential — imagine each step depends
 //    on the previous one's result in a real scenario.
 export async function runSequentially(steps) {
-  throw new Error("not implemented");
+  const results = [];
+  for(const step of steps) {
+    const value = await step(); 
+    results.push(value);
+  }
+  return results;
 }

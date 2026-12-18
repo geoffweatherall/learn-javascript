@@ -8,7 +8,7 @@
 //    strictlyEqual(1, 1)   -> true
 //    strictlyEqual(1, "1") -> false
 export function strictlyEqual(a, b) {
-  throw new Error("not implemented");
+  return a === b;
 }
 
 // 2. Return "empty" if the array is empty, otherwise "has items".
@@ -17,7 +17,7 @@ export function strictlyEqual(a, b) {
 //    describeArray([])      -> "empty"
 //    describeArray([1, 2])  -> "has items"
 export function describeArray(items) {
-  throw new Error("not implemented");
+  return items.length ? "has items" : "empty";
 }
 
 // 3. Return the type name JavaScript reports for a value, via typeof.
@@ -26,7 +26,7 @@ export function describeArray(items) {
 //    typeOf([])   -> "object"
 //    typeOf(null) -> "object"
 export function typeOf(value) {
-  throw new Error("not implemented");
+  return typeof value;
 }
 
 // 4. Use optional chaining to safely read a nested city, without throwing
@@ -36,7 +36,7 @@ export function typeOf(value) {
 //    cityOf({})                                  -> undefined
 //    cityOf(null)                                -> undefined
 export function cityOf(user) {
-  throw new Error("not implemented");
+  return user?.address?.city;
 }
 
 // 5. Use nullish coalescing (not ||) to default a page size, so that an
@@ -45,5 +45,5 @@ export function cityOf(user) {
 //    pageSizeOrDefault(0)  -> 0   (a real, intentional value — must NOT become 25)
 //    pageSizeOrDefault(undefined) -> 25
 export function pageSizeOrDefault(pageSize) {
-  throw new Error("not implemented");
+  return pageSize ?? 25;
 }

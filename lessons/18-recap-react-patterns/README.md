@@ -78,7 +78,10 @@ understand how.
 
 ## Your turn
 
+> Run all `npm` commands from the repo root (`learn-javascript/`), not from
+> this lesson folder.
+
 Open [`exercise.js`](./exercise.js) and implement `createStore`. Run
-`npm run test:watch` and work until all tests are green — this one pulls
+`npm run test:watch -- lessons/18-recap-react-patterns` and work until all tests are green — this one pulls
 together closures, spread, and array methods in a single function, so
 expect it to take a bit longer than earlier exercises.

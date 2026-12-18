@@ -105,5 +105,8 @@ just via the Stream API instead of directly on the collection.
 
 ## Your turn
 
+> Run all `npm` commands from the repo root (`learn-javascript/`), not from
+> this lesson folder.
+
 Open [`exercise.js`](./exercise.js) and implement each function. Run
-`npm run test:watch` and work until all tests are green.
+`npm run test:watch -- lessons/16-json-and-shaping-data` and work until all tests are green.
